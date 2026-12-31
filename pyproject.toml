@@ -1,0 +1,28 @@
+[project]
+name = "video-bot"
+version = "0.1.0"
+description = "Private Telegram bot for video delivery from authorized sources"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "aiogram==3.34.0",
+    "aiohttp==3.14.5",
+    "aiosqlite==0.22.1",
+    "alembic==1.20.1",
+    "apscheduler==3.11.4",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "redis==8.2.1",
+    "sqlalchemy[asyncio]==2.1.10",
+    "structlog==26.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "fakeredis==2.42.1",
+    "mypy==2.5.0",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.8",
+]
