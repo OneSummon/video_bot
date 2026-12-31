@@ -112,7 +112,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T008 — Open SQLite sessions
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005
 - References: ARCH-015, ARCH-016, ARCH-017, ARCH-019
 
@@ -122,7 +122,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T009 — Set up schema migrations
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T008
 - References: ARCH-018
 
@@ -132,7 +132,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T010 — Persist users and titles
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T009
 - References: ARCH-020, ARCH-021, REQ-001, REQ-011, REQ-034
 
@@ -142,7 +142,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T011 — Persist favorites
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T010
 - References: ARCH-017, ARCH-020, ARCH-021, REQ-038
 
@@ -152,7 +152,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T012 — Persist delivery history
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T010
 - References: ARCH-020, ARCH-022, REQ-039
 
@@ -162,7 +162,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T013 — Persist reusable video identifiers
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T010
 - References: ARCH-020, ARCH-022, ARCH-059, REQ-041
 
@@ -172,7 +172,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T014 — Define job transitions
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T003
 - References: ARCH-026, REQ-040, REQ-042, REQ-043, REQ-046
 
@@ -182,7 +182,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T015 — Persist job checkpoints
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T010, T014
 - References: ARCH-020, ARCH-021, ARCH-022, ARCH-026, ARCH-054, REQ-040, REQ-042
 
@@ -192,7 +192,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T016 — Verify schema evolution
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T011, T012, T013, T015
 - References: ARCH-018, ARCH-021, ARCH-022
 
@@ -202,7 +202,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T017 — Create and verify backups
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T008, T006
 - References: ARCH-047, REQ-061
 
@@ -214,7 +214,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T018 — Manage HTTP sessions
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005, T007
 - References: ARCH-033, ARCH-034, REQ-012
 
@@ -224,7 +224,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T019 — Bound safe HTTP retries
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T018
 - References: ARCH-034, REQ-029, REQ-062
 
@@ -234,7 +234,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T020 — Connect Redis
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005, T007
 - References: ARCH-010, ARCH-014, REQ-062
 
@@ -244,7 +244,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T021 — Enforce cache and memory policy
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T020
 - References: ARCH-011, ARCH-013, ARCH-014, REQ-062
 
@@ -254,7 +254,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T022 — Configure maintenance scheduling
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005, T007
 - References: ARCH-030, ARCH-031, ARCH-032
 
@@ -264,7 +264,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T023 — Connect local Telegram polling
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T007
 - References: ARCH-006, ARCH-007, REQ-015
 
@@ -274,7 +274,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T024 — Send administrative notices
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T006, T023
 - References: ARCH-042, ARCH-061, REQ-009, REQ-061
 
@@ -284,7 +284,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T025 — Enforce access roles
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005
 - References: ARCH-006, ARCH-062, REQ-001, REQ-002, REQ-004, REQ-005, REQ-006, REQ-007
 
@@ -294,7 +294,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T026 — Aggregate access events
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T020, T024
 - References: ARCH-010, ARCH-011, ARCH-055, ARCH-061, REQ-003, REQ-008, REQ-009, REQ-010
 
