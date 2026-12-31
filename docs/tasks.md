@@ -1,6 +1,6 @@
 # Personal Video Bot — implementation backlog
 
-Status: AWAITING_REVIEW
+Status: APPROVED
 
 This is a proposed sequence for the [approved specification](spec.md) and [technical plan](plan.md). Use the [glossary](../GLOSSARY.md) and the [repository instructions](../AGENTS.md). No task is authorized by this document.
 
@@ -31,13 +31,22 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T001 — Verify the Python baseline
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: None
 - References: ARCH-004, ARCH-005
 
 **Scope and acceptance** — Resolve the approved runtime and development stack in an isolated uv environment. Record exact conflicts before any version substitution.
 
 **Verification** — On CPython 3.14 import all selected packages, check dependency consistency and report interpreter and platform.
+
+**Baseline findings** — CPython 3.14.11 (GIL enabled), Linux x86_64, glibc 2.39, uv 0.14.0. All 18 direct imports and dependency checks across 57 packages passed. Async SQLite, fake Redis and scheduler checks passed. Two issues remain before accepting the stack.
+
+- A mocked GET with aioresponses 0.7.9 and aiohttp 3.14.5 fails in aioresponses/core.py:197. ClientResponse requires the missing keyword-only argument `stream_writer`. Both aiogram 3.34.0 and aioresponses allow this aiohttp version in their metadata.
+- mypy 2.5.0 in strict mode reports `import-untyped` for `apscheduler.events` and `apscheduler.schedulers.asyncio` with APScheduler 3.11.4. No version substitution or check suppression applied.
+- Follow-up isolated check: aiohttp 3.13.5, aioresponses 0.7.9 and aiogram 3.34.0 resolve together and a mocked GET succeeds. aiohttp 3.13.5 is affected by GHSA-m6qw-4cw2-hm4m, fixed in 3.14.0. The full stack was not retested at this version. No production dependency was changed.
+- Follow-up alternative: aiohttp 3.14.5 TestServer and ClientSession successfully exchanged an HTTP request and JSON response on localhost under pytest. The sandbox denied socket creation, so the test was rerun outside it. This isolated check did not verify every planned HTTP integration or resolve the APScheduler typing issue.
+- The developer approved aiohttp test servers in ARCH-050 in place of aioresponses. The async SQLite, fake Redis, scheduler and local HTTP checks passed together (4 passed, 1 deselected). A temporary minimal APScheduler stub made the test file pass mypy strict, but includes Any and does not establish full type safety or authorize a production typing strategy.
+- The developer approved a typed application-facing adapter around APScheduler 3. A temporary adapter with a narrowly scoped `import-untyped` suppression passed mypy strict, Ruff and a real scheduler execution check. APScheduler calls inside the adapter remain dynamically typed and require integration tests.
 
 ### T002 — Define the reproducible project
 
@@ -55,7 +64,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 - Dependencies: T002
 - References: ARCH-050, ARCH-051
 
-**Scope and acceptance** — Configure pytest, asyncio and branch coverage with the 80% aggregate gate. Establish isolated fixtures without live credentials.
+**Scope and acceptance** — Configure pytest, asyncio and branch coverage with the 80% aggregate gate. Establish isolated fixtures without live credentials, using aiohttp test servers for HTTP integration boundaries.
 
 **Verification** — Collect the suite and run an isolated asynchronous smoke test. Verify branch reporting and the configured threshold.
 
