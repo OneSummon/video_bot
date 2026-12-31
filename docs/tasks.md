@@ -60,7 +60,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T003 — Configure automated tests
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T002
 - References: ARCH-050, ARCH-051
 
@@ -70,7 +70,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T004 — Configure static checks
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T002
 - References: ARCH-052
 
@@ -80,7 +80,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T005 — Validate application settings
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T003
 - References: ARCH-039, REQ-002, REQ-005, REQ-026, REQ-027, REQ-029, REQ-040, REQ-047, REQ-064
 
@@ -90,7 +90,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T006 — Configure structured logging
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005
 - References: ARCH-042, REQ-061
 
@@ -100,7 +100,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T007 — Establish application lifetime
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005, T006
 - References: ARCH-001, ARCH-002, ARCH-003, ARCH-024, ARCH-053
 
