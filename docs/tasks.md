@@ -50,7 +50,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T002 — Define the reproducible project
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T001
 - References: ARCH-001, ARCH-002, ARCH-005, ARCH-053
 

@@ -15,10 +15,23 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .coverage
+.coverage.*
+coverage.xml
+htmlcov/
 
 # Database
 *.db
 *.sqlite3
+*.sqlite
+*.db-*
+*.sqlite-*
+*.sqlite3-*
 
 # Logs
 *.log
+
+# Local media and credentials
+/downloads/
+/.aws/
+*.pem
+*.key
