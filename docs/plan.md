@@ -157,6 +157,8 @@ Only growth in downloaded target bytes resets the stall timer. Stop and clean up
 
 **ARCH-031** — Use AsyncIOScheduler with MemoryJobStore, timezone Asia/Yekaterinburg, max_instances=1, coalesce=True and replace_existing=True for jobs with stable IDs. Register on each startup and explicitly check overdue work. Scheduler memory never owns the delivery queue.
 
+Isolate the untyped APScheduler 3 integration behind an adapter with an explicitly typed application-facing interface. Limit any `import-untyped` suppression to the integration boundary. The library remains dynamically typed inside that boundary, so exercise the adapter against the real scheduler in integration tests.
+
 **ARCH-032** — Configure intervals independently. Keep maintenance failures isolated and support shutdown cancellation.
 
 | Operation | Default schedule |
@@ -229,7 +231,7 @@ Covers REQ-002 through REQ-015 and REQ-061 through REQ-064.
 
 **ARCH-049** — GitHub Actions checks pull requests and builds the production image after successful main branch checks. Publish privately to GHCR tagged by commit SHA. The owner selects the version and manually pulls and starts it using Compose. Keep server SSH keys outside CI. Check schema compatibility before rolling back an image.
 
-**ARCH-050** — Follow TDD for business rules where practical. Use pytest, pytest-asyncio, pytest-cov, aioresponses, fakeredis and unittest.mock. Isolate fixtures and parameterize boundaries. Exercise real temporary SQLite files, migrations, controlled Redis and FFmpeg fixtures in integration tests. Simulate external APIs and faults. Keep live integration checks controlled and separate from ordinary tests. Never use production secrets or private fixtures.
+**ARCH-050** — Follow TDD for business rules where practical. Use pytest, pytest-asyncio, pytest-cov, aiohttp test servers, fakeredis and unittest.mock. Isolate fixtures and parameterize boundaries. Exercise real temporary SQLite files, migrations, controlled Redis and FFmpeg fixtures in integration tests. Simulate external APIs and faults with controlled local aiohttp servers. Keep live integration checks controlled and separate from ordinary tests. Never use production secrets or private fixtures.
 
 **ARCH-051** — CI requires at least 80% overall coverage with branch measurement. Component goals are review targets. Aim for 100% in authorization, timeout calculations and safe file deletion, 95% in ranking, queue and state transitions, 90% in retry/error logic and repositories, 85% in clients and 80% in handlers. Verify critical behaviors regardless of percentages. Test migrations separately and avoid artificial exclusions.
 
