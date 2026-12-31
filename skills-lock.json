@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "domain-modeling": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "e528181cc3ef908ba6267c47ec9877d4ac904fa5e74e7fdd106d4b067a687116",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-with-docs": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "python-async-best-practices": {
+      "commit": "c5b961b32447e1be7dedea45ef166e74bb987f77",
+      "computedHash": "3d3577af93332eef0a63d13429aaa348459ce729fe88115611407aadbe45f09e",
+      "skillPath": "skills/python-async-best-practices/SKILL.md",
+      "source": "nathan-gage/python-skills",
+      "sourceType": "github"
+    },
+    "python-best-practices": {
+      "commit": "c5b961b32447e1be7dedea45ef166e74bb987f77",
+      "computedHash": "4e32bb501f857ac1d031455574d9c84f89f2aeaf1346d2b9fd1ad677ef50bdec",
+      "skillPath": "skills/python-best-practices/SKILL.md",
+      "source": "nathan-gage/python-skills",
+      "sourceType": "github"
+    },
+    "python-pytest": {
+      "commit": "c5b961b32447e1be7dedea45ef166e74bb987f77",
+      "computedHash": "d4ed761eb1f176dcb5e079ceca32aac605b5feee839026d535df95ff8c203bfe",
+      "skillPath": "skills/python-pytest/SKILL.md",
+      "source": "nathan-gage/python-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
