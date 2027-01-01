@@ -154,6 +154,8 @@ class VideoCache(Base):
     file_id: Mapped[str] = mapped_column(String, nullable=False)
     file_unique_id: Mapped[str] = mapped_column(String, nullable=False)
     resolution: Mapped[str] = mapped_column(String, nullable=False)
+    video_width: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    video_height: Mapped[int | None] = mapped_column(Integer, nullable=True)
     audio_version: Mapped[str] = mapped_column(String, nullable=False)
     size: Mapped[int] = mapped_column(Integer, nullable=False)
     saved_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False)
@@ -195,6 +197,7 @@ class DownloadJob(Base):
     tried_releases: Mapped[list[str]] = mapped_column(
         JSON, nullable=False, default=list
     )
+    selected_release: Mapped[str | None] = mapped_column(String)
     torrent_identity: Mapped[str | None] = mapped_column(String)
     workspace: Mapped[str | None] = mapped_column(String)
     source_path: Mapped[str | None] = mapped_column(String)

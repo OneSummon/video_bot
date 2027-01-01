@@ -20,9 +20,9 @@ async def run_application(assemble: Assembler) -> None:
 
 
 async def run(settings: Settings) -> None:
-    """Start the application after its service dependencies are implemented."""
+    from app import runtime
 
     async def assemble(stack: AsyncExitStack, group: asyncio.TaskGroup) -> None:
-        raise ApplicationNotReadyError("Application services are not assembled yet")
+        await runtime.assemble(settings, stack, group)
 
     await run_application(assemble)

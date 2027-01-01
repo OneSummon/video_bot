@@ -56,7 +56,9 @@ class RedisClient:
 
 
 @asynccontextmanager
-async def open_redis(settings: RedisSettings) -> AsyncIterator[RedisClient]:
+async def open_redis(
+    settings: RedisSettings, *, probe: bool = True
+) -> AsyncIterator[RedisClient]:
     client = Redis(
         host=settings.host,
         port=settings.port,
@@ -66,7 +68,8 @@ async def open_redis(settings: RedisSettings) -> AsyncIterator[RedisClient]:
     )
     try:
         adapter = RedisClient(client)
-        await adapter.ping()
+        if probe:
+            await adapter.ping()
         yield adapter
     finally:
         await client.aclose()

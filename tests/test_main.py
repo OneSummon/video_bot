@@ -5,6 +5,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from app import main
+from app.bootstrap import ApplicationNotReadyError
 from app.config.settings import Logging
 
 
@@ -18,6 +19,10 @@ def test_unassembled_app_reports_failure_and_closes_logging(
     configure = MagicMock(return_value=runtime)
     monkeypatch.setattr(main, "configure_logging", configure)
 
+    async def unavailable(_: object) -> None:
+        raise ApplicationNotReadyError
+
+    monkeypatch.setattr(main, "run", unavailable)
     assert main.main() == 1
     assert "not assembled yet" in capsys.readouterr().err
     configure.assert_called_once_with(settings.logging)

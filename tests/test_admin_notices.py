@@ -52,3 +52,21 @@ async def test_telegram_outage_is_deferred_and_redis_outage_bypasses_redis() -> 
         assert send.await_count == 6
     finally:
         await redis.aclose()
+
+
+@pytest.mark.asyncio
+async def test_redis_recovery_only_after_outage() -> None:
+    async with fakeredis.aioredis.FakeRedis() as redis:
+        send = AsyncMock()
+        service = AdminNotices(123, send, NoticeStore(redis))
+        for _ in range(3):
+            await service.recovered(Component.REDIS, Failure.UNAVAILABLE)
+        send.assert_not_awaited()
+
+        for cycle in (1, 2):
+            for _ in range(2):
+                await service.failure(Component.REDIS, Failure.UNAVAILABLE)
+            assert send.await_count == 2 * cycle - 1
+            for _ in range(3):
+                await service.recovered(Component.REDIS, Failure.UNAVAILABLE)
+            assert send.await_count == 2 * cycle

@@ -102,9 +102,9 @@ See the [glossary](../GLOSSARY.md). A search result identifies a title. A releas
 
 **REQ-049** — Search all owner-configured, pre-verified Prowlarr sources automatically. The owner verifies in advance that the relevant content may be obtained and delivered automatically. A source listing alone does not establish permission. Only use content authorized for the requested delivery. No separate allowlist, tag or per-request owner approval. Notify the user if no eligible source exists.
 
-**REQ-050** — Accept single episodes, season packs and full series. Inspect the file list and select only the target episode, allowing technically necessary neighboring pieces. Ignore extras, samples and unrelated files. Apply the size cap to the target, independent of pack size. Skip ambiguous matches and account for actual selective download storage needs.
+**REQ-050** — Accept single episodes, season packs and full series. Inspect the file list and select only the target episode, allowing technically necessary neighboring pieces. Ignore extras, samples and unrelated files. Apply the size cap to the target, independent of pack size. If a target file remains ambiguous, offer the requester a paginated choice among safe video files under the size cap, limited to the requested season when the folder identifies it. If the identified target exceeds the cap after the requester selected a release, try other eligible releases only when their explicit, unambiguous voice attribution matches the selected release. Respect the existing attempt and deadline limits. If no such release succeeds, state the size and offer other eligible releases for requester selection instead of unrelated files. Recheck the chosen file and account for actual selective download storage needs.
 
-**REQ-051** — Match Russian or original title, release year, movie versus series and applicable season and episode numbers. Reject films with a missing year or a year different from TMDB. For series, also accept the TMDB release year of the requested season if all other required fields match. Do not rely on external catalog IDs for title matching.
+**REQ-051** — Match Russian or original title, release year, movie versus series and applicable season and episode numbers. Reject films with a missing year or a year different from TMDB. For series, also accept the TMDB release year of the requested season if all other required fields match. Match each title in a slash-separated list against the Russian or original title. For series, allow the full title followed by a punctuated season subtitle when the remaining identity criteria match. Do not rely on external catalog IDs for title matching.
 
 **REQ-018** — Prefer 1080p, then 720p, then 480p, then unknown resolution within each audio and seed tier. Verify unknown resolution before delivery.
 
@@ -116,7 +116,7 @@ See the [glossary](../GLOSSARY.md). A search result identifies a title. A releas
 
 **REQ-022** — Dubbing priority precedes resolution. Official 480p outranks other full dubbing at 1080p when otherwise eligible.
 
-**REQ-023** — Treat confirmed full dubbing of unknown official status as other full dubbing. Reject unknown translation types and missing language evidence, subject to REQ-058.
+**REQ-023** — Treat confirmed full dubbing of unknown official status as other full dubbing. For unclear foreign audio, allow a requester-selected release and audio track as described in REQ-058. Never present the user's selection as independently verified.
 
 **REQ-024** — Reject missing seed counts. Require at least three seeds except under REQ-025. Prefer more seeds when tier and resolution match.
 
@@ -130,13 +130,13 @@ See the [glossary](../GLOSSARY.md). A search result identifies a title. A releas
 
 Exclude zero seeds. Russian originals use the ordinary three-seed threshold and resolution order.
 
-**REQ-059** — Before downloading video, establish identity, episode where applicable, required audio version, target size within the cap, seed eligibility and free space. If search results omit the target file size, obtain it from torrent metadata before downloading video. Reject known incompatibilities. Unknown codecs, exact resolution or track composition may be verified after download. Prefer confirmed technical details when otherwise equal. Failed downloads consume the same budgets.
+**REQ-059** — Before downloading video, establish identity, episode where applicable, required audio version, target size within the cap, seed eligibility and free space. If search results omit the target file size, obtain it from torrent metadata before downloading video. Reject known incompatibilities. Unknown codecs, exact resolution or track composition may be verified after download. Prefer confirmed technical details when otherwise equal. Failed downloads consume the same budgets. For TMDB Russian originals only, a release without explicit audio evidence may proceed provisionally unless contradicted by metadata. In that case, accept a sole untagged audio track without contradictory markers as a presumed Russian original and label it as presumed in delivery. For foreign works with unverified audio, permit download only after the requester chooses the release. After download, show selectable audio tracks and require the requester to identify a full Russian dub. Exclude tracks with explicit foreign-language or voice-over indicators. Record the choice as requester-selected, not independently verified. Wait at most five minutes and within the existing job deadline.
 
 ## 14. Media compatibility requirements
 
 **REQ-016** — Deliver only videos suitable for Telegram's built-in player using `sendVideo`. No document fallback.
 
-**REQ-017** — Accept MP4 or MKV with H.264 video and AAC audio. Produce MP4 up to 2000 MB. FFmpeg remuxing is allowed. Neither video nor audio may be transcoded.
+**REQ-017** — Accept MP4, MKV or AVI and produce MP4 with H.264 video and AAC audio up to 2000 MB. Copy compatible streams and transcode incompatible streams when necessary. Bound preparation by the job deadline, available disk space and output size. If preparation reaches the size limit, try a different release only when its explicit voice attribution matches the track chosen by the requester. Reject incomplete or unverified output.
 
 **REQ-056** — Inspect the actual container, video and audio streams, codecs, resolution, language and final size before sending. Use source and track evidence for dubbing type and status. On mismatch, discard the attempt's temporary data and try another release within budget.
 
@@ -148,9 +148,9 @@ Exclude zero seeds. Russian originals use the ordinary three-seed threshold and 
 
 ## 16. Media processing
 
-**REQ-057** — Keep one main H.264 video stream and one eligible Russian AAC track selected by the agreed audio priorities. Among equally eligible tracks prefer one flagged as default. If none is flagged, select the first eligible track in file order. Strip all other audio, subtitles, attachments and extras, including from MP4 inputs.
+**REQ-057** — Keep one main H.264 video stream and one eligible Russian AAC track selected by the agreed audio priorities. Among equally eligible tracks prefer one flagged as default. If none is flagged, select the first eligible track in file order. Strip all other audio, subtitles, attachments and extras, including from MP4 inputs. When the requester selects an unverified foreign track, use that specific track instead of the automatic default.
 
-**REQ-058** — When the sole audio track has no language tag, accept a source description confirming the required Russian dub or Russian original. With multiple tracks require unambiguous identification. Reject contradictions and absence of language evidence everywhere.
+**REQ-058** — When the sole audio track has no language tag, accept a source description confirming the required Russian dub or Russian original. For a TMDB Russian original, accept a sole untagged track without contradictory markers as a presumed Russian original and disclose the assumption. For foreign works with unclear audio, require explicit requester selection of the release and then an eligible track, with an instruction to select a full Russian dub. Reject tracks explicitly marked foreign-language, voice-over or commentary. Inform the requester that the choice is not independently verified.
 
 ## 17. Telegram video delivery
 
@@ -210,7 +210,7 @@ Before acting on a job control, verify ownership, current job state and any appl
 
 ## 22. Error handling
 
-**REQ-052** — Explain unavailability in ordinary Russian. Offer repeat search, episode selection for series and home. Do not relax constraints or schedule background searches.
+**REQ-052** — Explain whether search returned no releases or releases failed matching. Offer repeat search, episode selection for series and home. If title matching is ambiguous, offer eligible releases for explicit requester selection. Permit manual selection of an otherwise ambiguous video file, while preserving source authorization, identity, size, audio and media validation. Separate release descriptions and audio-track details into readable paragraphs. Do not schedule background searches.
 
 | Reason | Example |
 | --- | --- |
@@ -341,7 +341,7 @@ Each row is a scenario under default settings. Use controlled accounts, authoriz
 
 ## 28. Out of scope
 
-Public access, monetization, discovery feeds, parallel downloads, playback tracking, transcoding, video splitting, document delivery and background availability subscriptions are excluded. This document does not select libraries, persistence technology, deployment procedures or implementation tasks.
+Public access, monetization, discovery feeds, parallel downloads, playback tracking, video splitting, document delivery and background availability subscriptions are excluded. This document does not select libraries, persistence technology, deployment procedures or implementation tasks.
 
 ## 29. Open questions
 

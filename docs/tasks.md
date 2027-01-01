@@ -304,7 +304,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T027 — Guard Telegram updates
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T023, T025, T026
 - References: ARCH-006, ARCH-008, REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-053
 
@@ -314,7 +314,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T028 — Handle navigation context
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T020, T027
 - References: ARCH-008, ARCH-009, ARCH-011, ARCH-060, REQ-033, REQ-034
 
@@ -324,7 +324,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T029 — Personalize Russian copy
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T020, T025
 - References: ARCH-010, ARCH-011, ARCH-014, REQ-063, REQ-064
 
@@ -334,7 +334,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T030 — Render the home screen
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T027, T029
 - References: ARCH-006, ARCH-008, REQ-031, REQ-037, REQ-063
 
@@ -346,7 +346,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T031 — Fetch TMDB search results
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T019
 - References: ARCH-033, ARCH-035, REQ-011, REQ-033
 
@@ -356,7 +356,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T032 — Fetch title and episode details
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T031
 - References: ARCH-035, REQ-011, REQ-034, REQ-035
 
@@ -366,7 +366,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T033 — Cache TMDB reads
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T021, T032
 - References: ARCH-010, ARCH-011, ARCH-014, REQ-011, REQ-062
 
@@ -376,7 +376,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T034 — Present search pages
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T028, T030, T033
 - References: ARCH-008, ARCH-009, REQ-031, REQ-033, REQ-037
 
@@ -386,7 +386,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T035 — Show title cards
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T034, T010
 - References: ARCH-006, ARCH-009, REQ-034
 
@@ -396,7 +396,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T036 — Manage favorites
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T011, T035
 - References: ARCH-017, REQ-038, REQ-062
 
@@ -406,7 +406,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T037 — Present delivery history
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T012, T035
 - References: ARCH-017, REQ-039, REQ-062
 
@@ -416,7 +416,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T038 — Navigate seasons and episodes
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T032, T035, T037
 - References: ARCH-008, REQ-035, REQ-036, REQ-039
 
@@ -428,7 +428,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T039 — Search authorized sources
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T019
 - References: ARCH-033, ARCH-035, ARCH-059, REQ-012, REQ-049
 
@@ -438,7 +438,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T040 — Match title and target file
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T003
 - References: ARCH-058, REQ-050, REQ-051
 
@@ -448,7 +448,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T041 — Classify Russian audio
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T003
 - References: ARCH-058, REQ-019, REQ-020, REQ-021, REQ-023, REQ-058
 
@@ -458,7 +458,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T042 — Rank eligible releases
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T040, T041
 - References: ARCH-058, REQ-018, REQ-022, REQ-024, REQ-025, REQ-048, REQ-059
 
@@ -468,7 +468,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T043 — Read qBittorrent state
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T019
 - References: ARCH-033, ARCH-035, REQ-012, REQ-050
 
@@ -478,7 +478,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T044 — Control owned torrents
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T043
 - References: ARCH-034, ARCH-063, REQ-012, REQ-050, REQ-060
 
@@ -488,7 +488,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T045 — Isolate workspaces
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005
 - References: ARCH-037, REQ-045, REQ-060
 
@@ -498,7 +498,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T046 — Calculate storage eligibility
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T045
 - References: ARCH-037, REQ-014, REQ-044, REQ-045
 
@@ -508,7 +508,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T047 — Enforce transfer deadlines
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005
 - References: ARCH-024, ARCH-026, ARCH-034, REQ-026, REQ-027, REQ-028, REQ-029, REQ-047
 
@@ -518,7 +518,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T048 — Manage media subprocesses
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T005
 - References: ARCH-036, REQ-017, REQ-056
 
@@ -528,7 +528,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T049 — Inspect source media
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T041, T048
 - References: ARCH-035, ARCH-036, REQ-016, REQ-017, REQ-056, REQ-057, REQ-058
 
@@ -538,7 +538,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T050 — Prepare playable MP4
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T045, T049
 - References: ARCH-036, REQ-016, REQ-017, REQ-056, REQ-057
 
@@ -550,7 +550,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T051 — Admit work atomically
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T015, T025
 - References: ARCH-024, ARCH-027, REQ-040
 
@@ -560,7 +560,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T052 — Run one queue consumer
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T007, T051, T047
 - References: ARCH-024, ARCH-027, REQ-040, REQ-048
 
@@ -570,7 +570,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T053 — Apply owner priority
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T027, T052
 - References: ARCH-027, ARCH-028, ARCH-062, REQ-007, REQ-054
 
@@ -580,7 +580,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T054 — Control cancellation races
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T015, T052
 - References: ARCH-054, ARCH-060, REQ-043
 
@@ -590,7 +590,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T055 — Manage waiting items
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T051
 - References: ARCH-025, ARCH-027, REQ-040
 
@@ -600,7 +600,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T056 — Clean up owned resources
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T015, T044, T045, T024
 - References: ARCH-026, ARCH-037, ARCH-063, REQ-045, REQ-060, REQ-061
 
@@ -610,7 +610,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T057 — Reclaim orphaned space
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T046, T056
 - References: ARCH-032, ARCH-037, REQ-044, REQ-045
 
@@ -620,7 +620,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T058 — Resolve a selective download
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T039, T042, T044, T047, T057
 - References: ARCH-058, ARCH-063, REQ-049, REQ-050, REQ-051, REQ-059, REQ-060
 
@@ -630,7 +630,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T059 — Track the active transfer
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T058, T015
 - References: ARCH-026, ARCH-032, REQ-026, REQ-027, REQ-028, REQ-029
 
@@ -640,7 +640,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T060 — Coordinate bounded release attempts
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T059, T050, T056
 - References: ARCH-026, ARCH-058, ARCH-063, REQ-025, REQ-048, REQ-052, REQ-056
 
@@ -652,7 +652,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T061 — Render delivery captions and actions
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T038, T036, T029
 - References: ARCH-006, ARCH-008, REQ-036, REQ-063, REQ-064
 
@@ -662,7 +662,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T062 — Send local video
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T023, T061, T047
 - References: ARCH-006, ARCH-034, REQ-015, REQ-016, REQ-046, REQ-047
 
@@ -672,7 +672,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T063 — Commit confirmed delivery
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T012, T013, T015, T062
 - References: ARCH-017, ARCH-026, REQ-039, REQ-041, REQ-046
 
@@ -682,7 +682,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T064 — Handle uncertain delivery
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T063, T056
 - References: ARCH-029, ARCH-056, REQ-039, REQ-045, REQ-046, REQ-047
 
@@ -692,7 +692,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T065 — Invalidate disabled sources
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T013, T039
 - References: ARCH-059, REQ-041, REQ-049, REQ-062
 
@@ -702,7 +702,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T066 — Reuse cached video
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T065, T063, T053
 - References: ARCH-057, REQ-041, REQ-054, REQ-055
 
@@ -712,7 +712,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T067 — Connect the end-to-end job runner
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T052, T053, T054, T060, T064
 - References: ARCH-024, ARCH-026, ARCH-063, REQ-012, REQ-040, REQ-045, REQ-048, REQ-060
 
@@ -722,7 +722,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T068 — Route video requests
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T066, T067, T038
 - References: ARCH-006, ARCH-008, REQ-034, REQ-035, REQ-036, REQ-040, REQ-055
 
@@ -732,7 +732,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T069 — Display job and queue progress
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T055, T068
 - References: ARCH-025, ARCH-032, REQ-032, REQ-040, REQ-063
 
@@ -742,7 +742,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T070 — Wire cancellation and stale controls
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T054, T055, T069
 - References: ARCH-054, ARCH-060, REQ-032, REQ-040, REQ-043
 
@@ -752,7 +752,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T071 — Explain delivery failures
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T068, T069
 - References: ARCH-006, ARCH-029, REQ-046, REQ-052, REQ-062, REQ-063
 
@@ -764,7 +764,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T072 — Reconcile interrupted jobs
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T067, T070
 - References: ARCH-026, ARCH-028, ARCH-029, REQ-006, REQ-007, REQ-042, REQ-054
 
@@ -774,7 +774,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T073 — Shut down gracefully
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T072, T007, T024
 - References: ARCH-028, REQ-042, REQ-061
 
@@ -784,7 +784,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T074 — Expire completed job records
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T015, T056, T064
 - References: ARCH-023, ARCH-032, REQ-045
 
@@ -794,7 +794,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T075 — Report dependency health
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T019, T021, T024, T052, T043
 - References: ARCH-044, ARCH-061, REQ-061, REQ-062
 
@@ -804,7 +804,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T076 — Degrade unavailable features
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T068, T075
 - References: ARCH-014, ARCH-055, REQ-062
 
@@ -814,7 +814,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T077 — Wire scheduled maintenance
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T022, T026, T057, T064, T072, T074, T075, T017
 - References: ARCH-030, ARCH-031, ARCH-032, ARCH-047, REQ-008, REQ-010, REQ-044, REQ-045, REQ-061
 
@@ -824,7 +824,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T078 — Assemble the bot lifecycle
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T073, T076, T077
 - References: ARCH-001, ARCH-002, ARCH-003, ARCH-007, ARCH-028, ARCH-053, REQ-042, REQ-061
 
@@ -836,7 +836,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T079 — Guard startup migrations
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T016, T017, T024
 - References: ARCH-018, ARCH-046, ARCH-047
 
@@ -846,7 +846,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T080 — Build the runtime image
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T078, T079
 - References: ARCH-004, ARCH-005, ARCH-036, ARCH-048
 
@@ -856,7 +856,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T081 — Define container defaults
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T080
 - References: ARCH-038, ARCH-040, ARCH-043, ARCH-044, ARCH-045, REQ-013
 
@@ -866,7 +866,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T082 — Configure Redis service
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T081
 - References: ARCH-012, ARCH-013, ARCH-038, ARCH-040, REQ-013
 
@@ -876,7 +876,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T083 — Configure Prowlarr service
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T081
 - References: ARCH-038, ARCH-040, REQ-013, REQ-049
 
@@ -886,7 +886,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T084 — Configure qBittorrent service
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T081
 - References: ARCH-038, ARCH-040, ARCH-041, REQ-013, REQ-060
 
@@ -896,7 +896,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T085 — Configure local Telegram service
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T081
 - References: ARCH-038, ARCH-040, REQ-013, REQ-015
 
@@ -906,7 +906,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T086 — Verify the integrated stack
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T082, T083, T084, T085
 - References: ARCH-038, ARCH-040, ARCH-043, ARCH-044, ARCH-045, REQ-013, REQ-015, REQ-042
 
@@ -916,27 +916,31 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T087 — Measure resource feasibility
 
-- Status: PENDING
+- Status: BLOCKED
 - Dependencies: T086
 - References: ARCH-013, ARCH-037, ARCH-043, ARCH-048, REQ-014, REQ-044
 
 **Scope and acceptance** — Measure CPU, RAM and peak storage on a representative constrained host including simultaneous remux input/output, retained delivery, logs, backups and AOF rewrite.
 
+**Evidence** — [Constrained container measurements](verification.md). The target 10 GB host and worst-case concurrent workload remain unverified.
+
 **Verification** — Record actual peaks on one core, 1 GB RAM and 10 GB disk. Report any OOM, reserve violation or untested condition before readiness claims.
 
 ### T088 — Run acceptance regressions
 
-- Status: PENDING
+- Status: BLOCKED
 - Dependencies: T086, T016
 - References: ARCH-050, ARCH-051, REQ-032, REQ-040, REQ-042, REQ-046, REQ-060
 
 **Scope and acceptance** — Exercise the full specification acceptance table with controlled accounts, authorized media and deterministic failures. Map each scenario to evidence.
 
+**Evidence** — [Acceptance coverage](verification.md). Real authorized end-to-end account scenarios are outstanding.
+
 **Verification** — Run the full suite including real SQLite, Redis and FFmpeg integration tests. Record missing coverage, skips and failed scenarios separately.
 
 ### T089 — Enforce CI checks
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T004, T088
 - References: ARCH-049, ARCH-050, ARCH-051, ARCH-052
 
@@ -946,7 +950,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T090 — Define private image publishing
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T080, T089
 - References: ARCH-049
 
@@ -956,7 +960,7 @@ This is a proposed sequence for the [approved specification](spec.md) and [techn
 
 ### T091 — Document manual operations
 
-- Status: PENDING
+- Status: APPROVED
 - Dependencies: T087, T090
 - References: ARCH-038, ARCH-040, ARCH-045, ARCH-046, ARCH-047, ARCH-049
 

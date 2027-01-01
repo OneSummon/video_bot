@@ -24,6 +24,7 @@ class Component(StrEnum):
 
 class Failure(StrEnum):
     UNAVAILABLE = "unavailable"
+    MEMORY_HIGH = "memory_high"
     DISK_LOW = "disk_low"
     CLEANUP = "cleanup"
     UNHANDLED = "unhandled"
@@ -46,6 +47,7 @@ _LIFECYCLE_TEXT = {
 
 _REASONS = {
     Failure.UNAVAILABLE: "недоступен",
+    Failure.MEMORY_HIGH: "мало свободной памяти",
     Failure.DISK_LOW: "недостаточно места",
     Failure.CLEANUP: "ошибка очистки",
     Failure.UNHANDLED: "внутренняя ошибка",
@@ -90,6 +92,7 @@ class AdminNotices:
         self._store = store
         self._connected = True
         self._redis_down = False
+        self._faults: set[tuple[Component, Failure]] = set()
         self._pending: list[tuple[bool, Component, Failure] | Lifecycle] = []
         self._lock = asyncio.Lock()
 
@@ -149,21 +152,29 @@ class AdminNotices:
         self, recovery: bool, component: Component, failure: Failure
     ) -> None:
         if component == Component.REDIS and failure == Failure.UNAVAILABLE:
-            if not recovery and self._redis_down:
+            if recovery != self._redis_down:
                 return
-            text = (
-                "✅ redis: восстановлено (недоступен)."
-                if recovery
-                else "⚠️ redis: недоступен."
-            )
+            text = "✅ Redis снова доступен." if recovery else "⚠️ Redis недоступен."
             await self._send(self._owner_id, text)
             self._redis_down = not recovery
             return
+        key = (component, failure)
+        if recovery and key not in self._faults:
+            return
         if recovery:
-            await self._store.clear(component, failure)
+            try:
+                await self._store.clear(component, failure)
+            except RedisUnavailable:
+                return
+            self._faults.discard(key)
             text = f"✅ {component.value}: восстановлено ({_REASONS[failure]})."
         else:
-            if not await self._store.claim(component, failure):
+            try:
+                claimed = await self._store.claim(component, failure)
+            except RedisUnavailable:
+                claimed = key not in self._faults
+            self._faults.add(key)
+            if not claimed:
                 return
             text = f"⚠️ {component.value}: {_REASONS[failure]}."
         try:

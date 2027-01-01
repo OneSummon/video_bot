@@ -117,6 +117,8 @@ class VideoCacheRepository:
             "file_id",
             "file_unique_id",
             "resolution",
+            "video_width",
+            "video_height",
             "audio_version",
             "size",
             "saved_at",

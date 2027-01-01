@@ -63,6 +63,7 @@ class Redis(Group):
 
 
 class Integrations(Group):
+    sources_verified: bool = False
     tmdb_api_key: SecretStr
     prowlarr_api_key: SecretStr
     qbittorrent_username: str = Field(min_length=1)

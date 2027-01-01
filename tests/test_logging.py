@@ -102,3 +102,31 @@ def test_structlog_exception_omits_private_data() -> None:
     record = json.loads(output.getvalue())
     assert record["exception_type"] == "RuntimeError"
     assert "sentinel" not in output.getvalue()
+
+
+def test_attempt_diagnostics_exclude_untrusted_values() -> None:
+    output = io.StringIO()
+    runtime = configure_logging(Logging(), output)
+    try:
+        log = structlog.get_logger()
+        log.warning(
+            "release_attempt_failed",
+            component="download",
+            job_id=7,
+            stage="FETCHING_METADATA",
+            reason="unverified magnet",
+        )
+        log.warning(
+            "release_attempt_failed",
+            component="download",
+            job_id=7,
+            stage="sentinel-secret",
+            reason="sentinel-secret",
+        )
+    finally:
+        runtime.close()
+    records = [json.loads(line) for line in output.getvalue().splitlines()]
+    assert records[0]["stage"] == "FETCHING_METADATA"
+    assert records[0]["reason"] == "unverified magnet"
+    assert "sentinel-secret" not in output.getvalue()
+    assert "stage" not in records[1] and "reason" not in records[1]

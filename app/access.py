@@ -60,6 +60,11 @@ class AccessController:
     def identity(self) -> Identity:
         return self._identity
 
+    @property
+    def owner_enabled(self) -> bool:
+        """Check eligibility without awaiting queue cleanup under the queue lock."""
+        return self._expires_at is not None and self._clock() < self._expires_at
+
     def is_owner(self, user_id: int) -> bool:
         return self.identity.role(user_id) is Role.OWNER
 

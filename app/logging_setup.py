@@ -16,6 +16,9 @@ from app.config.settings import Logging
 
 _EVENTS = frozenset(
     {
+        "release_selection",
+        "video_dimensions",
+        "release_attempt_failed",
         "startup",
         "shutdown",
         "job_started",
@@ -62,6 +65,59 @@ class SafeQueueHandler(logging.handlers.QueueHandler):
             result["component"] = component
         if type(job_id) is int and job_id > 0:
             result["job_id"] = job_id
+        if event == "release_selection":
+            for key in ("found", "parsed", "eligible"):
+                if type(data.get(key)) is int:
+                    result[key] = data[key]
+        if event == "video_dimensions":
+            for key in (
+                "requested_width",
+                "requested_height",
+                "returned_width",
+                "returned_height",
+            ):
+                if type(data.get(key)) is int and 0 <= data[key] <= 65535:
+                    result[key] = data[key]
+        if event == "release_attempt_failed":
+            allowed = {
+                "stage": {
+                    "SEARCHING",
+                    "FETCHING_METADATA",
+                    "DOWNLOADING",
+                    "VALIDATING",
+                    "REMUXING",
+                    "other",
+                },
+                "reason": {
+                    "stale attempt",
+                    "retained torrent",
+                    "existing torrent",
+                    "unverified magnet",
+                    "already present",
+                    "ownership mismatch",
+                    "missing torrent",
+                    "operation not confirmed",
+                    "missing target",
+                    "selection failed",
+                    "rejected",
+                    "ambiguous target",
+                    "insufficient space",
+                    "unsafe path",
+                    "invalid file",
+                    "invalid workspace",
+                    "missing_audio",
+                    "target_too_large",
+                    "invalid_media",
+                    "network",
+                    "filesystem",
+                    "authentication",
+                    "other",
+                },
+            }
+            for key, values in allowed.items():
+                value = data.get(key)
+                if isinstance(value, str) and value in values:
+                    result[key] = value
         exc_info = record.exc_info
         if not exc_info and data.get("exc_info"):
             exc_info = sys.exc_info()

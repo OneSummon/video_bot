@@ -1,0 +1,112 @@
+x-default: &default
+  restart: unless-stopped
+  logging:
+    driver: local
+    options: {max-size: 10m, max-file: "3", compress: "true"}
+x-health: &health
+  interval: 30s
+  timeout: 5s
+  retries: 3
+  start_period: 60s
+services:
+  bot:
+    <<: *default
+    image: ${BOT_IMAGE:?select a reviewed image}
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    stop_grace_period: 45s
+    env_file: ${BOT_ENV_FILE:-.env}
+    volumes:
+      - database:/data/database
+      - backups:/data/backups
+      - ./downloads:/data/downloads
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import time,os;assert time.time()-os.stat('/data/database/.heartbeat').st_mtime<100"]
+  redis:
+    <<: *default
+    image: redis:7.4-alpine
+    environment:
+      REDISCLI_AUTH: ${REDIS__PASSWORD:?required}
+    command: [sh, -ec, 'exec docker-entrypoint.sh redis-server --requirepass "$$REDISCLI_AUTH" --appendonly yes --appendfsync everysec --save "" --maxmemory 64mb --maxmemory-policy noeviction']
+    volumes: [redis:/data]
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+  prowlarr-dns:
+    <<: *default
+    image: adguard/dnsproxy@sha256:4be08f3e982c1e09226b9d1bcd1a09e2b6d73c018175b63c38f6f09cce6cd907
+    command:
+      - --listen=0.0.0.0
+      - --upstream=https://8.8.8.8/dns-query
+      - --upstream=https://1.1.1.1/dns-query
+      - --timeout=5s
+      - --cache
+      - --cache-size=1048576
+    networks:
+      indexer_dns:
+        ipv4_address: 172.30.53.2
+    healthcheck:
+      <<: *health
+      test: ["CMD", "nslookup", "-type=A", "example.com", "127.0.0.1"]
+  prowlarr:
+    <<: *default
+    networks: [default, indexer_dns]
+    dns: [172.30.53.2]
+    depends_on:
+      prowlarr-dns:
+        condition: service_healthy
+    image: lscr.io/linuxserver/prowlarr@sha256:1e7ebf860496bf38d1fd2886a8589ec13b833f56f41e5a02f2ced826292673ae
+    environment: &identity
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Asia/Yekaterinburg
+    volumes: [prowlarr:/config]
+    ports: ["127.0.0.1:9696:9696"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://localhost:9696/ping"]
+  qbittorrent:
+    <<: *default
+    image: lscr.io/linuxserver/qbittorrent@sha256:5f60c84225b8798b5e5d80773b5f9788858062ae925984be76718bea912f32a7
+    environment:
+      <<: *identity
+      WEBUI_PORT: "8080"
+      TORRENTING_PORT: "6881"
+    volumes:
+      - qbittorrent:/config
+      - ./downloads:/data/downloads
+    ports: ["127.0.0.1:8080:8080", "6881:6881/tcp", "6881:6881/udp"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/"]
+  telegram:
+    <<: *default
+    image: aiogram/telegram-bot-api@sha256:4e7a501c1541ea558dc5302dd5f50df9e3a804c84ba0ac5039e2b713764018fc
+    environment:
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID:?required}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH:?required}
+      TELEGRAM_LOCAL: "1"
+      TELEGRAM_WORK_DIR: /var/lib/telegram-bot-api
+    volumes:
+      - telegram:/var/lib/telegram-bot-api
+      - ./downloads:/data/downloads:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 8081"]
+networks:
+  indexer_dns:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.53.0/29
+  default:
+    driver: bridge
+volumes:
+  database:
+  backups:
+  redis:
+  prowlarr:
+  qbittorrent:
+  telegram:
